@@ -58,3 +58,6 @@
         justify-content: flex-start;
     }
 }
+.aa-table {
+    min-width: 0;
+}
