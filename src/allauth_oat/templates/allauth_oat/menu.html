@@ -1,0 +1,7 @@
+{% load allauth_oat %}
+{% menu "manage" as entries %}
+<nav class="aa-nav">
+    {% for entry in entries %}
+        <a class="button ghost small" href="{{ entry.url }}"{% if entry.is_current %} aria-current="page"{% endif %}>{{ entry.label }}</a>
+    {% endfor %}
+</nav>
