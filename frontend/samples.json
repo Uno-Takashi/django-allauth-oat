@@ -1,0 +1,57 @@
+{
+  "stylesheet": "@knadh/oat/oat.min.css",
+  "root": {
+    "light": "style=\"color-scheme: light\"",
+    "dark": "style=\"color-scheme: dark\""
+  },
+  "samples": {
+    "primary button": {
+      "html": "<button data-sample>POST</button>",
+      "state": "login",
+      "ours": "form button[type=submit]"
+    },
+    "outline button": {
+      "html": "<button class=\"outline\" data-sample>Search</button>",
+      "state": "login",
+      "ours": "a.aa-button"
+    },
+    "destructive button": {
+      "html": "<button data-variant=\"danger\" data-sample>Delete</button>",
+      "state": "key-remove",
+      "ours": "form button[type=submit]"
+    },
+    "input": {
+      "html": "<input type=\"text\" data-sample>",
+      "state": "login",
+      "ours": "input[name=login]"
+    },
+    "invalid input": {
+      "html": "<input type=\"text\" aria-invalid=\"true\" data-sample>",
+      "state": "signup-error",
+      "ours": "input[aria-invalid=true]"
+    },
+    "checkbox": {
+      "html": "<input type=\"checkbox\" data-sample>",
+      "state": "login",
+      "ours": "input[name=remember]",
+      "different": {
+        "light": [
+          "borderTopColor"
+        ],
+        "dark": [
+          "borderTopColor"
+        ]
+      }
+    },
+    "label": {
+      "html": "<label data-sample>Title</label>",
+      "state": "login",
+      "ours": "label[for=id_login]"
+    },
+    "table": {
+      "html": "<table><tbody><tr><td data-sample>1</td></tr></tbody></table>",
+      "state": "sessions",
+      "ours": "td"
+    }
+  }
+}
