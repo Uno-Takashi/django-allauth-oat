@@ -1,0 +1,35 @@
+{% load allauth_oat %}
+{% with form=attrs.form %}
+    {% if form.non_field_errors %}
+        <div class="aa-alert" data-variant="error" role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form.hidden_fields %}{{ field.errors }}{{ field }}{% endfor %}
+    {% for field in form.visible_fields %}
+        {% with kind=field|kind %}
+            {% if kind == "choices" %}
+                <fieldset class="aa-choices"{% if field.help_text %} aria-describedby="{{ field.auto_id }}_helptext"{% endif %}>
+                    <legend>{{ field.label }}</legend>
+                    {% for choice in field %}
+                        <label class="aa-choice" for="{{ choice.id_for_label }}">
+                            {% include "allauth_oat/choice.html" %}
+                            <span>{{ choice.choice_label }}</span>
+                        </label>
+                    {% endfor %}
+                    {% include "allauth_oat/notes.html" %}
+                </fieldset>
+            {% elif kind == "checkbox" %}
+                <label class="aa-choice" for="{{ field.id_for_label }}">
+                    {{ field|styled }}
+                    <span>{{ field.label }}</span>
+                </label>
+                {% include "allauth_oat/notes.html" %}
+            {% else %}
+                <div data-field>
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field|styled }}
+                    {% include "allauth_oat/notes.html" %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    {% endfor %}
+{% endwith %}

@@ -1,0 +1,60 @@
+/* The names of the frame (layout.css) for the colours of Oat, and what its components do not cover. */
+:root {
+    --aa-page: var(--background);
+    --aa-text: var(--foreground);
+    --aa-muted: var(--muted-foreground);
+    --aa-accent: var(--ring);
+    --aa-link: var(--primary);
+    --aa-danger: color-mix(in srgb, var(--danger), var(--foreground) 15%);
+}
+.aa-entrance {
+    --aa-page: light-dark(var(--faint), var(--background));
+}
+.aa-alert[data-variant],
+.badge[data-variant] {
+    color: color-mix(in srgb, var(--_variant-color, var(--foreground)), var(--foreground) 30%);
+}
+[data-field] {
+    margin: 0;
+}
+[data-field] > :is(.aa-help, .aa-error) {
+    margin-block-start: 0.25rem;
+}
+.aa-choice > input:not(:checked) {
+    border-color: color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+}
+.aa-columns > main {
+    padding: 0;
+}
+.card > header {
+    margin-block-end: 1rem;
+}
+.card > header h2 {
+    margin: 0;
+    font-size: 1.125rem;
+}
+.button.outline[data-variant="danger"]:hover {
+    color: var(--aa-danger);
+}
+.card > footer {
+    margin-block-start: 1.5rem;
+}
+.aa-choice {
+    width: fit-content;
+}
+.aa-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+.aa-nav [aria-current] {
+    background: var(--accent);
+}
+@media (min-width: 56rem) {
+    .aa-nav {
+        flex-direction: column;
+    }
+    .aa-nav .button {
+        justify-content: flex-start;
+    }
+}

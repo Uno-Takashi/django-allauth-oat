@@ -1,0 +1,21 @@
+{% extends "allauth/layouts/base.html" %}
+{% load allauth_oat %}
+{% block body_class %}aa-entrance{% endblock %}
+{% block body %}
+    <main class="aa-main">
+        {% include "allauth_oat/brand.html" %}
+        {% include "allauth_oat/messages.html" %}
+        <div class="card aa-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+        {% if not user.is_authenticated %}
+            {% menu "entrance" as entries %}
+            {% if entries %}
+                <nav class="aa-foot">
+                    {% for entry in entries %}{% if not entry.is_current %}<a href="{{ entry.url }}">{{ entry.label }}</a>{% endif %}{% endfor %}
+                </nav>
+            {% endif %}
+        {% endif %}
+    </main>
+{% endblock %}

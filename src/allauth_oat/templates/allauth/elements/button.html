@@ -1,0 +1,13 @@
+{% load allauth %}
+{% comment %} djlint:off {% endcomment %}
+<{% if attrs.href %}a href="{{ attrs.href }}"{% else %}button{% endif %}
+{% if 'tool' in attrs.tags %}{% if 'danger' in attrs.tags %}class="button outline small aa-button" data-variant="danger"{% else %}class="button outline small aa-button"{% endif %}{% elif 'danger' in attrs.tags %}class="button aa-button" data-variant="danger"{% elif 'outline' in attrs.tags %}class="button outline aa-button"{% elif 'secondary' in attrs.tags %}class="button aa-button" data-variant="secondary"{% elif 'link' in attrs.tags %}class="button ghost aa-button"{% else %}class="button aa-button"{% endif %}
+{% if attrs.form %}form="{{ attrs.form }}"{% endif %}
+{% if attrs.id %}id="{{ attrs.id }}"{% endif %}
+{% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+{% if attrs.value %}value="{{ attrs.value }}"{% endif %}
+{% if attrs.type %}type="{{ attrs.type }}"{% endif %}
+>
+{% slot %}
+{% endslot %}
+</{% if attrs.href %}a{% else %}button{% endif %}>
